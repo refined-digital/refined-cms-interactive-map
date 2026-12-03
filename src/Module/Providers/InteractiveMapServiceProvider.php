@@ -19,11 +19,12 @@ class InteractiveMapServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        view()->addNamespace('interactive-map', [
+        // a missing folder makes view:cache fail, and most sites don't override these views
+        view()->addNamespace('interactive-map', array_filter([
             resource_path('views/interactive-map'),
             app_path('RefinedCMS/InteractiveMap'),
             __DIR__.'/../Resources/views',
-        ]);
+        ], 'is_dir'));
 
         $this->loadMigrationsFrom(__DIR__.'/../../Database/Migrations');
 
